@@ -1,0 +1,44 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "CSXATMVK4N.com.fam2ever.app",
+        "appIDs": [
+          "CSXATMVK4N.com.fam2ever.app"
+        ],
+        "paths": [
+          "/get",
+          "/get/*",
+          "/join",
+          "/join/*",
+          "/auth/callback",
+          "/auth/callback/*"
+        ],
+        "components": [
+          {
+            "/": "/get",
+            "comment": "Felles nedlastingslenke: åpner Fam2Ever hvis appen er installert"
+          },
+          {
+            "/": "/get/*"
+          },
+          {
+            "/": "/join",
+            "comment": "Familieinvitasjon for voksne"
+          },
+          {
+            "/": "/join/*"
+          },
+          {
+            "/": "/auth/callback",
+            "comment": "Innloggingslenke for e-post (PKCE)"
+          },
+          {
+            "/": "/auth/callback/*"
+          }
+        ]
+      }
+    ]
+  }
+}

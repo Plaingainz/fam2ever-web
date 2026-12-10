@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fullfører innlogging – Fam2Ever</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: light dark; --bg: #FCFBF7; --accent: #1B6B58; --text: #1B2421; --muted: #586560; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111715; --accent: #5ED1B4; --text: #F2F7F5; --muted: #A9B8B2; } }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 460px; padding: 36px 24px; text-align: center; }
+  img { width: 80px; height: 80px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 26px; margin: 0 0 10px; }
+  p { color: var(--muted); margin: 0 0 22px; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 14px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .btn { color: #0B1915; } }
+</style>
+</head>
+<body>
+<main>
+  <img src="/logo.svg" alt="Fam2Ever" width="80" height="80">
+  <h1>Åpner Fam2Ever…</h1>
+  <p>Trykk på knappen under hvis appen ikke åpner automatisk.</p>
+  <a class="btn" id="open-auth" href="fam2ever://auth/callback">Åpne i Fam2Ever</a>
+</main>
+<script>
+  (function () {
+    var target = "fam2ever://auth/callback" + (location.search || "") + (location.hash || "");
+    document.getElementById("open-auth").href = target;
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      location.href = target;
+    }
+  })();
+</script>
+</body>
+</html>
