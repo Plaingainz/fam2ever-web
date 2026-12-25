@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fant ikke siden – Fam2Ever</title>
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<script>
+  // GitHub Pages kan ikke skrive om adresser. /join/<kode> og /get/<noe> (som Universal Links/App Links bruker) gir
+  // derfor 404 hit – send dem videre til riktig side og behold koden.
+  (function () {
+    var m = location.pathname.match(/^\/join\/([A-Za-z0-9-]{4,32})\/?$/);
+    if (m) { location.replace("/join/?code=" + encodeURIComponent(m[1]) + location.hash); return; }
+    if (/^\/get\/.+/.test(location.pathname)) location.replace("/get/" + location.search);
+  })();
+</script>
 <style>
   :root { color-scheme: light dark; --accent: #1B6B58; --text: #1B2421; --muted: #586560; --bg: #FCFBF7; --line: rgba(27, 107, 88, 0.16); }
   @media (prefers-color-scheme: dark) { :root { --accent: #5ED1B4; --text: #F2F7F5; --muted: #A9B8B2; --bg: #111715; --line: rgba(94, 209, 180, 0.18); } }
@@ -19,7 +29,7 @@
 <main>
 <nav><a href="/">Fam2Ever</a><a href="/en/privacy">English</a></nav>
 <h1>Fant ikke siden</h1>
-<p>Fam2Ever er en trygg app for hele familien (4+ / PEGI 3): familiekalender, husarbeid med bonuspoeng uten penger, handleliste, ukesmeny, minnebok og Spillkveld.</p>
+<p>Fam2Ever er en trygg app for hele familien (4+ / PEGI 3): familiekalender, husarbeid med bonuspoeng uten penger, handleliste, ukesmeny, minnebok og Spillkveld med 12 familiespill.</p>
 <p><a href="/"><strong>Gå til forsiden →</strong></a> · <a href="/get">Last ned appen</a></p>
 <h2>Juridisk</h2>
 <ul>

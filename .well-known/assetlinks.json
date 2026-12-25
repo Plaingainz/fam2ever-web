@@ -5,8 +5,9 @@
       "namespace": "android_app",
       "package_name": "com.fam2ever.app",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_GOOGLE_PLAY_APP_SIGNING_SHA256_FINGERPRINT",
-        "REPLACE_WITH_EAS_UPLOAD_KEY_SHA256_FINGERPRINT"
+        "36:11:C7:BC:B3:2F:34:03:C8:80:4F:13:90:06:7C:86:95:84:86:4F:75:0E:24:47:2E:78:25:8B:FB:C5:59:58",
+        "38:0F:11:D0:76:1D:ED:8E:B3:5D:D3:75:BB:94:50:21:33:18:B0:2B:67:AA:24:F1:F3:06:C8:B6:7D:80:31:7C",
+        "1D:98:56:FF:4E:41:65:47:4D:CF:E5:F9:DB:40:EE:B3:03:9F:4E:76:CB:D1:59:75:BC:4A:F5:11:42:26:B1:11"
       ]
     }
   }

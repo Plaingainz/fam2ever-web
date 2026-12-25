@@ -4,24 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fam2Ever – last ned appen</title>
-<meta name="description" content="Fam2Ever samler familiekalender, husarbeid med bonuspoeng, handleliste, ukesmeny, minnebok og Spillkveld for hele familien. Last ned for iPhone og Android.">
+<meta name="description" content="Last ned Fam2Ever for iPhone og Android: familiekalender, husarbeid med stjerner uten penger, handleliste, ukesmeny, privat minnebok og 12 familiespill – uten reklame og sporing.">
 <meta property="og:title" content="Fam2Ever – appen for hele familien">
-<meta property="og:description" content="Familiekalender, husarbeid uten penger, handleliste, minnebok og 9 familiespill – uten reklame og sporing.">
-<meta property="og:image" content="https://fam2ever.com/logo.svg">
-<meta property="og:url" content="https://fam2ever.com/get">
+<meta property="og:description" content="Familiekalender, husarbeid uten penger, handleliste, minnebok og 12 familiespill – uten reklame og sporing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fam2Ever">
+<meta property="og:image" content="https://fam2ever.com/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6845576008">
+<meta property="og:url" content="https://fam2ever.com/get/">
 <meta name="theme-color" content="#FCFBF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111715" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
-<link rel="canonical" href="https://fam2ever.com/get">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://fam2ever.com/get/">
 <script>
   // ---------------------------------------------------------------------------------------------
-  // Butikklenker. Fyll inn IOS_URL og ANDROID_URL når Fam2Ever er godkjent i App Store / Google Play:
-  //   IOS_URL     = "https://apps.apple.com/app/fam2ever/id<APP_STORE_ID>";
-  //   ANDROID_URL = "https://play.google.com/store/apps/details?id=com.fam2ever.app";
-  // Så lenge en lenke er tom, blir brukeren på den plattformen værende på siden og ser «Kommer snart».
+  // Butikklenker (live: App Store 14.12.2026, Google Play 11.12.2026). utm_* i adressen sendes videre som
+  // Google Play «referrer» – ingen informasjonskapsler og ingen sporing på denne siden.
   // ---------------------------------------------------------------------------------------------
-  var IOS_URL = "";
-  var ANDROID_URL = "";
+  var IOS_BASE = "https://apps.apple.com/app/id6845576008";
+  var ANDROID_BASE = "https://play.google.com/store/apps/details?id=com.fam2ever.app";
+  var UTM = (function () {
+    var out = [];
+    location.search.replace(/^\?/, "").split("&").forEach(function (kv) {
+      var k = kv.split("=")[0];
+      if (/^utm_(source|medium|campaign|content)$/.test(k)) out.push(kv);
+    });
+    return out.join("&");
+  })();
+  // Apple bruker bare kampanjedata med eget leverandørtoken (pt), så iOS-lenken holdes ren.
+  var IOS_URL = IOS_BASE;
+  var ANDROID_URL = ANDROID_BASE + (UTM ? "&referrer=" + encodeURIComponent(UTM) : "");
 
   // Appens URL-skjema og Android-pakke (com.fam2ever.app).
   var APP_SCHEME_URL = "fam2ever://get";
@@ -45,7 +61,6 @@
     }
 
     if (isIOS) {
-      if (!IOS_URL) return;
       if (inApp) {
         location.href = APP_SCHEME_URL;
         goToStoreLater(IOS_URL);
@@ -53,8 +68,7 @@
         location.replace(IOS_URL);
       }
     } else if (isAndroid) {
-      if (!ANDROID_URL) return;
-      var fallback = ANDROID_URL || (location.origin + location.pathname + "?vis");
+      var fallback = ANDROID_URL;
       location.href = "intent://get#Intent;scheme=fam2ever;package=" + ANDROID_PACKAGE +
         ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
       goToStoreLater(ANDROID_URL);
@@ -87,7 +101,6 @@
   .store svg { width: 26px; height: 26px; flex: none; fill: currentColor; }
   .store small { display: block; font-weight: 400; font-size: 12px; opacity: 0.88; }
   .store span { text-align: left; line-height: 1.25; }
-  .store.soon { background: transparent; color: var(--muted); border: 1px dashed var(--line); pointer-events: none; }
   ul.features { list-style: none; padding: 0; margin: 0 auto 34px; max-width: 28em; text-align: left; }
   ul.features li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   ul.features li:last-child { border-bottom: 0; }
@@ -108,18 +121,18 @@
 <main>
   <img class="logo" src="/logo.svg" alt="Fam2Ever" width="112" height="112">
   <h1 data-en="One app for the whole family">Én app for hele familien</h1>
-  <p class="lead" data-en="Calendar, chores with star goals, shopping list, weekly meals, private memories and 9 family games – 4+ / PEGI 3, no ads and no tracking.">
-    Kalender, husarbeid med stjerner og sparemål, handleliste, ukesmeny, privat minnebok og 9 familiespill – 4+ / PEGI 3, uten reklame og sporing.
+  <p class="lead" data-en="Calendar, chores with star goals, shopping list, weekly meals, private memories and 12 family games – 4+ / PEGI 3, no ads and no tracking.">
+    Kalender, husarbeid med stjerner og sparemål, handleliste, ukesmeny, privat minnebok og 12 familiespill – 4+ / PEGI 3, uten reklame og sporing.
   </p>
 
   <div class="stores">
-    <a class="store soon" id="ios" href="#" aria-disabled="true">
+    <a class="store" id="ios" href="https://apps.apple.com/app/id6845576008">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.47-.03-.01-2.3-.88-2.28-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.68.97.07 1.96-.5 2.56-1.22z"/></svg>
-      <span><small id="ios-small" data-en="Coming soon on the">Kommer snart på</small>App Store</span>
+      <span><small id="ios-small" data-en="Download on the">Last ned fra</small>App Store</span>
     </a>
-    <a class="store soon" id="android" href="#" aria-disabled="true">
+    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.fam2ever.app">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8L3.6 2.2zm10.7 8.7 2.7-2.8L5.2 1.4c-.3-.2-.7-.2-1 0l10.1 9.5zm0 2.2L4.2 22.6c.3.2.7.2 1 0l11.8-6.7-2.7-2.8zm6.5-2.3-2.6-1.5-3 3.1 3 3.1 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></svg>
-      <span><small id="android-small" data-en="Coming soon to">Kommer snart på</small>Google Play</span>
+      <span><small id="android-small" data-en="Get it on">Last ned fra</small>Google Play</span>
     </a>
   </div>
 
@@ -129,7 +142,7 @@
     <li><span class="ico">📅</span><div><b data-en="Family calendar &amp; meals">Familiekalender og ukesmeny</b><p data-en="Everyone’s activities, dinner plans and shared shopping list in sync.">Aktiviteter, middagsplan og delt handleliste i sanntid.</p></div></li>
     <li><span class="ico">⭐</span><div><b data-en="Chores &amp; star goals">Husarbeid og bonuspoeng</b><p data-en="Daily routines, parent-approved bonus tasks and shared family goals – no real money.">Faste rutiner, foreldregodkjente bonusoppgaver og familiemål – uten penger.</p></div></li>
     <li><span class="ico">📸</span><div><b data-en="Private memory book">Privat minnebok</b><p data-en="Keep family photos and countdowns safe inside your own family group.">Ta vare på bilder og nedtellinger i familiens egen lukkede bok.</p></div></li>
-    <li><span class="ico">🎲</span><div><b data-en="Game Night (9 games)">Spillkveld (9 familiespill)</b><p data-en="Draw &amp; Guess, Forehead Guess, Wavelength, 3/4/5 in a Row and games for ages 4–6.">Tegn og gjett, Gjett ordet på pannen, Bølgelengde og spill uten lesekrav for 4–6 år.</p></div></li>
+    <li><span class="ico">🎲</span><div><b data-en="Game Night (12 games)">Spillkveld (12 familiespill)</b><p data-en="Draw &amp; Guess, Forehead Guess, Same Wavelength, 3/4/5 in a Row, Snake, Sharpshooter and games for ages 4–6 with no reading needed.">Tegn og gjett, Gjett ordet på pannen, På samme bølgelengde, 3/4/5 på rad, Snake, Treffsikker og spill uten lesekrav for 4–6 år.</p></div></li>
   </ul>
 
   <footer>
@@ -141,24 +154,9 @@
 </main>
 <script>
   (function () {
-    var ios = document.getElementById("ios");
-    if (IOS_URL) {
-      ios.href = IOS_URL;
-      ios.classList.remove("soon");
-      ios.removeAttribute("aria-disabled");
-      var iosSmall = document.getElementById("ios-small");
-      iosSmall.textContent = "Last ned fra";
-      iosSmall.setAttribute("data-en", "Download on the");
-    }
-    var android = document.getElementById("android");
-    if (ANDROID_URL) {
-      android.href = ANDROID_URL;
-      android.classList.remove("soon");
-      android.removeAttribute("aria-disabled");
-      var androidSmall = document.getElementById("android-small");
-      androidSmall.textContent = "Last ned fra";
-      androidSmall.setAttribute("data-en", "Get it on");
-    }
+    // Knappene har faste butikklenker i HTML (virker uten JavaScript); her legges bare utm_* til.
+    document.getElementById("ios").href = IOS_URL;
+    document.getElementById("android").href = ANDROID_URL;
 
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
       document.getElementById("open-app").hidden = false;

@@ -3,16 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fam2Ever – appen for hele familien</title>
-<meta name="description" content="Fam2Ever samler familiekalender, husarbeid og bonuspoeng uten penger, handleliste, ukesmeny, privat minnebok og Spillkveld med 9 familiespill – helt uten reklame og sporing (4+ / PEGI 3).">
+<title>Fam2Ever – reklamefri familiekalender, husarbeid og 12 familiespill</title>
+<meta name="description" content="Fam2Ever er en reklamefri familieapp: familiekalender, husarbeid med stjerner uten penger, handleliste i sanntid, ukesmeny, privat minnebok og Spillkveld med 12 familiespill – uten sporing (4+ / PEGI 3). For iPhone og Android.">
 <meta property="og:title" content="Fam2Ever – appen for hele familien">
-<meta property="og:description" content="Familiekalender, husarbeid med bonuspoeng, handleliste, ukesmeny, minnebok og 9 familiespill – uten reklame og sporing.">
-<meta property="og:image" content="https://fam2ever.com/logo.svg">
+<meta property="og:description" content="Familiekalender, husarbeid med stjerner, handleliste, ukesmeny, minnebok og 12 familiespill – uten reklame og sporing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fam2Ever">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://fam2ever.com/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Fam2Ever – appen for hele familien">
 <meta property="og:url" content="https://fam2ever.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6845576008">
 <meta name="theme-color" content="#FCFBF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121816" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://fam2ever.com/">
+<link rel="alternate" hreflang="nb" href="https://fam2ever.com/">
+<link rel="alternate" hreflang="en" href="https://fam2ever.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://fam2ever.com/en/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Fam2Ever",
+  "url": "https://fam2ever.com/",
+  "image": "https://fam2ever.com/icon-512.png",
+  "description": "Reklamefri familieapp med familiekalender, husarbeid med stjerner uten penger, handleliste, ukesmeny, privat minnebok og 12 familiespill.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "iOS, Android",
+  "contentRating": "4+ / PEGI 3",
+  "inLanguage": ["nb", "en", "sv", "da", "fi", "de"],
+  "installUrl": ["https://apps.apple.com/app/id6845576008", "https://play.google.com/store/apps/details?id=com.fam2ever.app"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK", "description": "Gratis nedlasting. 7 dagers prøveperiode uten betalingskort når medlem nr. 2 blir med, deretter familieabonnement." },
+  "author": { "@type": "Person", "name": "Tim Enersen" }
+}
+</script>
 <style>
   :root {
     color-scheme: light dark;
@@ -69,7 +99,18 @@
     font-size: 20px;
   }
   .brand img { width: 40px; height: 40px; border-radius: 10px; }
-  .nav-right { display: flex; align-items: center; gap: 16px; font-size: 15px; }
+  .nav-right { display: flex; align-items: center; gap: 14px; font-size: 15px; flex-wrap: wrap; justify-content: flex-end; }
+  .lang { text-decoration: none; white-space: nowrap; }
+  @media (max-width: 430px) {
+    header { padding: 14px 16px; gap: 10px; }
+    .brand { font-size: 18px; gap: 8px; }
+    .brand img { width: 34px; height: 34px; }
+    .nav-right { gap: 10px; font-size: 14px; }
+    .nav-right .hide-sm { display: none; }
+    .lang { padding: 5px 10px; }
+  }
+  .store-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+  .store-row a { font-size: 15px; font-weight: 600; }
   .lang {
     background: none;
     border: 1px solid var(--line);
@@ -200,6 +241,9 @@
     font-size: 14px;
   }
   .footer-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 12px; }
+  .en-hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; padding: 10px 18px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); font-weight: 600; font-size: 15px; }
+  .en-hint[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -210,8 +254,8 @@
   </a>
   <div class="nav-right">
     <a href="/get" data-en="Get the app">Last ned</a>
-    <a href="/personvern" data-en-href="/en/privacy" data-en="Privacy">Personvern</a>
-    <button class="lang" type="button" id="lang" aria-label="Switch language">English</button>
+    <a class="hide-sm" href="/personvern" data-en-href="/en/privacy" data-en="Privacy">Personvern</a>
+    <a class="lang" href="/en/" hreflang="en" lang="en" data-en-href="/" data-en="Norsk">English</a>
   </div>
 </header>
 
@@ -223,13 +267,17 @@
       <span class="pill warm" data-en="No real money in chores">Bonuspoeng uten penger i appen</span>
     </div>
     <h1 data-en="One calm, safe app for the whole family">Én rolig og trygg app for hele familien</h1>
-    <p class="lead" data-en="Family calendar, chores and star goals without real-money transfers, real-time shopping list, weekly meal plan, private memory book and Game Night with 9 family games.">
-      Familiekalender, husarbeid og bonuspoeng uten penger i appen, handleliste i sanntid, ukesmeny, privat minnebok og «Spillkveld» med 9 familiespill – helt uten reklame og sporing.
+    <p class="lead" data-en="Family calendar, chores and star goals without real money, real-time shopping list, weekly meal plan, private memory book and Game Night with 12 family games – no ads and no tracking.">
+      Familiekalender, husarbeid og stjerner uten penger i appen, handleliste i sanntid, ukesmeny, privat minnebok og «Spillkveld» med 12 familiespill – helt uten reklame og sporing.
     </p>
     <div class="cta-row">
-      <a class="btn" href="/get" data-en="Get Fam2Ever for iPhone &amp; Android →">Last ned Fam2Ever for iPhone og Android →</a>
-      <a class="btn secondary" href="#spillkveld" data-en="See the 9 family games">Se de 9 familiespillene</a>
+      <a class="btn" href="https://apps.apple.com/app/id6845576008" data-en="Download on the App Store">Last ned fra App Store</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.fam2ever.app" data-en="Get it on Google Play">Last ned fra Google Play</a>
     </div>
+    <div class="store-row">
+      <a href="#spillkveld" data-en="See the 12 family games ↓">Se de 12 familiespillene ↓</a>
+    </div>
+    <p class="section-lead" style="margin: 14px auto 0; font-size: 15px;" data-en="Try everything free for 7 days when member no. 2 joins – no payment card. One parent pays for the whole family.">Prøv alt gratis i 7 dager når medlem nr. 2 blir med – uten betalingskort. Én forelder betaler for hele familien.</p>
   </section>
 
   <section>
@@ -272,49 +320,61 @@
   </section>
 
   <section id="spillkveld">
-    <h2 data-en="Game Night – 9 games for 2–8 family members">«Spillkveld» – 9 spill for hele familien</h2>
-    <p class="section-lead" data-en="Play together around one phone offline or across family devices. Age levels (4–6, 7–11, 12+) adapt automatically so everyone can join – with zero strangers and zero public rooms.">
-      Spill rundt én delt telefon uten nett, eller på flere telefoner i samme familie. Aldersnivåer (4–6, 7–11 og 12+) tilpasses automatisk så alle kan være med – uten fremmede og uten offentlige rom.
+    <h2 data-en="Game Night – 12 family games">«Spillkveld» – 12 familiespill</h2>
+    <p class="section-lead" data-en="Play together around one phone without internet, or on several phones in the same family group – with guests on the shared phone, and no strangers or public rooms. The level (4–6, 7–9, 10–12 or 13+) follows the youngest player, so everyone can join.">
+      Spill rundt én delt telefon uten nett, eller på flere telefoner i samme familiegruppe – med gjester på den delte telefonen, og uten fremmede eller offentlige rom. Nivået (4–6, 7–9, 10–12 eller 13+) følger den yngste spilleren, så alle kan være med.
     </p>
     <div class="games-grid">
       <div class="game">
-        <b data-en="1. Draw &amp; Guess / Draw Relay">1. Tegn og gjett / Tegnestafett</b>
-        <span data-en="Draw, guess and pass the relay – ending in a hilarious family gallery.">Tegn, gjett og send stafetten videre til et morsomt familiegalleri.</span>
+        <b data-en="1. Animal &amp; Sound Charades">1. Dyre- og lydhermeleken</b>
+        <span data-en="Act out animals and sounds from big picture cards while everyone guesses.">Herm etter dyr og lyder fra store bildekort mens resten gjetter.</span>
+        <span class="tag" data-en="No reading needed (4–6)">Uten lesekrav (4–6)</span>
       </div>
       <div class="game">
-        <b data-en="2. Forehead Guess">2. Gjett ordet på pannen</b>
-        <span data-en="Hold the phone to your forehead while the family gives clues.">Hold mobilen mot pannen mens resten av familien hinter.</span>
+        <b data-en="2. Draw &amp; Guess / Draw Relay">2. Tegn og gjett / Tegnestafett</b>
+        <span data-en="Draw while the others guess – or pass the draw relay along and watch the word change.">Tegn mens de andre gjetter – eller send tegnestafetten videre og se hvordan ordet forandrer seg.</span>
       </div>
       <div class="game">
-        <b data-en="3. Same Wavelength">3. På samme bølgelengde</b>
-        <span data-en="Give one clever clue to help the family land on the secret spot on a scale.">Gi ett godt hint så familien treffer riktig sted på skalaen.</span>
+        <b data-en="3. Forehead Guess">3. Gjett ordet på pannen</b>
+        <span data-en="Hold the phone out to the family while they explain or act without saying the word.">Hold mobilen ut mot familien mens de forklarer eller hermer uten å si ordet.</span>
       </div>
       <div class="game">
         <b data-en="4. Family Bluff">4. Familie-bløff</b>
         <span data-en="Spot the truth and the bluff – with preset choices for younger kids.">Gjett hva som er sant og hva som er bløff – med ferdige valg for de yngste.</span>
       </div>
       <div class="game">
-        <b data-en="5. Who in the Family…? &amp; Wheel">5. Hvem i familien…? &amp; Valghjul</b>
-        <span data-en="Warm, inclusive family votes plus a shared decision wheel for dinner or film night.">Varme, snille avstemninger og felles beslutningshjul til film og middag.</span>
+        <b data-en="5. Same Wavelength">5. På samme bølgelengde</b>
+        <span data-en="Give one clever clue to help the family land on the secret spot on a scale.">Gi ett godt hint så familien treffer riktig sted på skalaen.</span>
       </div>
       <div class="game">
-        <b data-en="6. 3, 4 &amp; 5 in a Row">6. 3, 4 og 5 på rad</b>
-        <span data-en="Classic two-player board games on one screen or across two family phones.">Klassiske brettspill for to – på én skjerm eller mellom to mobiler.</span>
-      </div>
-      <div class="game">
-        <b data-en="7. Story Relay">7. Historie-stafett</b>
+        <b data-en="6. Story Relay">6. Historie-stafett</b>
         <span data-en="Build a silly story together sentence by sentence or with picture cards.">Lag en felles historie setning for setning – eller med bildekort.</span>
         <span class="tag" data-en="No reading needed (4–6)">Uten lesekrav (4–6)</span>
       </div>
       <div class="game">
-        <b data-en="8. Animal &amp; Sound Charades">8. Dyre- og lydhermeleken</b>
-        <span data-en="Act out animals and sounds from big picture cards while everyone guesses.">Herm etter dyr og lyder fra store bildekort mens resten gjetter.</span>
+        <b data-en="7. Decision Wheel">7. Beslutningshjul</b>
+        <span data-en="Can’t decide? Spin the wheel – ready-made wheels or your own.">Klarer dere ikke å bestemme dere? Snurr hjulet – ferdige hjul eller deres egne.</span>
+      </div>
+      <div class="game">
+        <b data-en="8. This or That">8. Enten eller</b>
+        <span data-en="Two clear choices everyone answers at once – on one phone or on each their own.">To tydelige valg som alle svarer på samtidig – på én telefon eller hver sin.</span>
         <span class="tag" data-en="No reading needed (4–6)">Uten lesekrav (4–6)</span>
       </div>
       <div class="game">
-        <b data-en="9. This or That">9. Enten eller</b>
-        <span data-en="Two big visual choices everyone picks at once – instant laughs and chat.">To tydelige bildevalg som alle svarer på samtidig – garantert prat.</span>
-        <span class="tag" data-en="No reading needed (4–6)">Uten lesekrav (4–6)</span>
+        <b data-en="9. Who in the Family…?">9. Hvem i familien …?</b>
+        <span data-en="Warm, kind family votes for three or more – on one phone or on each their own.">Varme, snille avstemninger for tre eller flere – på én telefon eller hver sin.</span>
+      </div>
+      <div class="game">
+        <b data-en="10. 3, 4 &amp; 5 in a Row">10. 3, 4 og 5 på rad</b>
+        <span data-en="Classic board games: against the phone, two on one screen or across two family phones.">Klassiske brettspill: mot telefonen, to på én skjerm eller mellom to telefoner i familien.</span>
+      </div>
+      <div class="game">
+        <b data-en="11. Snake">11. Snake</b>
+        <span data-en="Classic Snake solo – or a live family duel between two phones.">Klassisk Snake alene – eller familieduell i sanntid mellom to telefoner.</span>
+      </div>
+      <div class="game">
+        <b data-en="12. Sharpshooter">12. Treffsikker</b>
+        <span data-en="A bow-and-arrow duel against someone in your family, each on their own phone.">Bueduell mot en i familien, hver på sin telefon.</span>
       </div>
     </div>
   </section>
@@ -326,8 +386,8 @@
         Personvern og foreldrekontroll håndheves både i appen og på serveren.
       </p>
       <ul>
-        <li data-en="Parent-managed child profiles: Children never create an account with email, phone or Apple/Google sign-in. Parents link a child’s device with a short-lived one-time code or QR code."><strong>Foreldrestyrte barneprofiler:</strong> Barn oppretter aldri konto med e-post, telefonnummer eller Apple/Google-innlogging. Foreldre kobler barnets enhet med engangskode eller QR-kode.</li>
-        <li data-en="Strict parental gate: Only parents can manage subscriptions via Apple App Store or Google Play (after a 7-day free trial), invite adults, delete data or open external links. Children never see paywalls or purchase flows."><strong>Streng foreldresperre:</strong> Bare foreldre kan administrere familieabonnement via Apple App Store eller Google Play (etter 7 dagers gratis prøveperiode), invitere voksne, slette data eller åpne eksterne lenker. Barn ser aldri betalingsmur eller kjøpsflyt.</li>
+        <li data-en="Parent-managed child profiles: Children never create an account with email, phone or Apple/Google sign-in. A parent links the child’s device with an 8-character one-time code that is valid for 10 minutes."><strong>Foreldrestyrte barneprofiler:</strong> Barn oppretter aldri konto med e-post, telefonnummer eller Apple/Google-innlogging. En forelder kobler barnets enhet med en 8-tegns engangskode som gjelder i 10 minutter.</li>
+        <li data-en="Strict parental gate (Face ID / Touch ID or a 4-digit parent PIN): Only parents can manage the family subscription via the App Store or Google Play, invite adults, delete data or open external links. Children never see paywalls or purchase flows."><strong>Streng foreldresperre (Face ID / Touch ID eller 4-sifret foreldrekode):</strong> Bare foreldre kan administrere familieabonnementet via App Store eller Google Play, invitere voksne, slette data eller åpne eksterne lenker. Barn ser aldri betalingsmur eller kjøpsflyt.</li>
         <li data-en="Zero ads, zero third-party tracking: No advertising IDs, no analytics SDKs and no external social sharing for children."><strong>Ingen reklame eller tredjeparts sporing:</strong> Ingen reklame-ID, ingen analyseverktøy og ingen deling ut av appen for barn.</li>
         <li data-en="30-day automatic deletion of chore proof photos: Optional proof photos for chores are only visible to the child and parents and are automatically deleted after 30 days."><strong>Automatisk sletting av oppgavebilder etter 30 dager:</strong> Valgfrie bildebevis for husarbeid kan bare ses av barnet og foreldrene, og slettes automatisk etter 30 dager.</li>
       </ul>
@@ -346,33 +406,10 @@
   <p>Tim Enersen (enkeltpersonforetak), org.nr. 922660476, Norge · <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a></p>
 </footer>
 
+<p class="en-hint" id="en-hint" hidden><a href="/en/" hreflang="en" lang="en">This page in English →</a></p>
 <script>
-  (function () {
-    var nodes = document.querySelectorAll("[data-en]");
-    var original = [];
-    for (var i = 0; i < nodes.length; i++) {
-      original.push({ html: nodes[i].innerHTML, href: nodes[i].getAttribute("href") });
-    }
-    var btn = document.getElementById("lang");
-    function apply(en) {
-      for (var i = 0; i < nodes.length; i++) {
-        if (en) {
-          nodes[i].textContent = nodes[i].getAttribute("data-en");
-        } else {
-          nodes[i].innerHTML = original[i].html;
-        }
-        var enHref = nodes[i].getAttribute("data-en-href");
-        if (enHref) nodes[i].setAttribute("href", en ? enHref : original[i].href);
-      }
-      document.documentElement.lang = en ? "en" : "nb";
-      document.title = en ? "Fam2Ever – the app for the whole family" : "Fam2Ever – appen for hele familien";
-      btn.textContent = en ? "Norsk" : "English";
-      btn.setAttribute("aria-label", en ? "Bytt til norsk" : "Switch to English");
-    }
-    var en = !/^(nb|nn|no)\b/i.test(navigator.language || "nb");
-    apply(en);
-    btn.addEventListener("click", function () { en = !en; apply(en); });
-  })();
+  // Ingen automatisk omdirigering (bra for søkemotorer): bare et lite hint til lesere med annet språk enn norsk.
+  if (!/^(nb|nn|no)\b/i.test(navigator.language || "nb")) document.getElementById("en-hint").hidden = false;
 </script>
 </body>
 </html>

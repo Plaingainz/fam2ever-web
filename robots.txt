@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /join/
+Disallow: /auth/
+
+Sitemap: https://fam2ever.com/sitemap.xml

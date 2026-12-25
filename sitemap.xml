@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://fam2ever.com/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://fam2ever.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fam2ever.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fam2ever.com/en/"/>
+  </url>
+  <url>
+    <loc>https://fam2ever.com/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://fam2ever.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fam2ever.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fam2ever.com/en/"/>
+  </url>
+  <url><loc>https://fam2ever.com/get/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://fam2ever.com/personvern/</loc></url>
+  <url><loc>https://fam2ever.com/en/privacy/</loc></url>
+  <url><loc>https://fam2ever.com/vilkar/</loc></url>
+  <url><loc>https://fam2ever.com/en/terms/</loc></url>
+  <url><loc>https://fam2ever.com/slett-konto/</loc></url>
+  <url><loc>https://fam2ever.com/en/delete-account/</loc></url>
+</urlset>
