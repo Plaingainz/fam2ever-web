@@ -23,7 +23,7 @@
 <main>
 <nav><a href="/">Fam2Ever</a><a href="/personvern" hreflang="nb">Norsk</a></nav>
 <h1>Fam2Ever Privacy Policy</h1>
-<p><strong>Last updated: 10 December 2026</strong></p>
+<p><strong>Last updated: 26 December 2026</strong></p>
 <p>Fam2Ever is an app for the whole family. You share the calendar, chores, shopping list, meal plan, memories, photos, greetings and games with each other. This policy explains what information we process, why, who we share it with, how long we keep it and what rights you have.</p>
 <p>In short:</p>
 <ul>
@@ -42,7 +42,7 @@
 <ul>
 <li><strong>Parents and other adults</strong> create an account with Sign in with Apple or email. A family has one or more parents. Parents can invite other adults, for example grandparents, as a parent or an adult.</li>
 <li><strong>Children</strong> have no account, email or sign-in of their own. A parent creates the child profile with a name and, optionally, an age group. The child's phone is connected to the profile with a one-time code from the parent that is valid for 10 minutes. The phone then gets an anonymous sign-in that only applies to the child profile.</li>
-<li>Children cannot invite anyone, buy anything, manage the subscription or delete anything on their own. Purchases, subscription management and links out of the app are behind a <strong>parental gate</strong> (a maths question).</li>
+<li>Children cannot invite anyone, buy anything, manage the subscription or delete anything on their own. Purchases, subscription management, invitations and links out of the app are behind a <strong>parental gate</strong>: on an adult's phone Face ID / Touch ID (or the phone's own face or fingerprint unlock on Android), otherwise a 4-digit parental code. On the child's phone biometrics are never used, only the parental code of a parent in the family. Face and fingerprint are checked by the phone itself; we never receive such data.</li>
 <li>One person can be a member of several families, for example with shared custody. Each family has its own content.</li>
 </ul>
 <h2>3. What information we process</h2>
@@ -67,6 +67,7 @@
 <p>When you are a member of a family, we store what you create in the app, so that everyone who should have it gets it on their phone. This includes:</p>
 <ul>
 <li>the family's name, members and roles, and invite codes</li>
+<li>the parental code for the parental gate, stored only as a cryptographic hash (never the code itself), and failed attempts to use it (to prevent guessing)</li>
 <li>calendar events, countdowns and comments</li>
 <li>chores, points and bonuses, savings goals and family goals, comments on chores and any photo proof</li>
 <li>shopping lists and the meal plan</li>
@@ -110,6 +111,8 @@
 <li>your notification choice</li>
 <li>your decision wheels</li>
 <li>a local copy of family data, so the app opens quickly</li>
+<li>an invite code from an invite link you have opened (only the code and the time), until you have used it – deleted after 7 days at the latest. Never used on a child's phone.</li>
+<li>when the app last asked for a rating in the App Store or Google Play, how many times it has asked and the number of completed game rounds since then. The request is shown rarely, only on an adult account (never on a child's phone and never on the payment screen), and it is the store's own dialog: we never learn whether or what you answer.</li>
 </ul>
 <h3>3.10 Technical information</h3>
 <p>Our servers log technical information (IP address, time and request) for operations, troubleshooting and security. We also record failed attempts to use invite codes and codes for a child's phone, to prevent misuse.</p>
@@ -177,7 +180,6 @@
 <p>We update this policy when the app or the rules change. The date at the top shows when it was last changed. If there are significant changes, we will let you know in the app.</p>
 <h2>11. Contact</h2>
 <p>Tim Enersen (sole proprietorship), org. no. 922660476<br>Email: <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a><br>Website: https://fam2ever.com</p>
-<p style="margin-top: 36px;"><a href="/">← Back to Fam2Ever</a> · <a href="/en/terms">Terms of Use</a> · <a href="/en/delete-account">Delete account &amp; data</a></p>
 </main>
 </body>
 </html>
