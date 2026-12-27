@@ -22,10 +22,7 @@
   img { width: 88px; height: 88px; border-radius: 22px; margin-bottom: 18px; }
   h1 { font-size: 28px; line-height: 1.25; margin: 0 0 10px; }
   p { color: var(--muted); margin: 0 0 18px; }
-  .code-box { margin: 0 auto 20px; padding: 14px 18px; border: 1px dashed var(--line); border-radius: 16px; background: var(--card); max-width: 300px; }
-  .code-box small { display: block; color: var(--muted); font-size: 13px; }
   .code { font: 700 28px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 3px; user-select: all; }
-  .copy { margin-top: 6px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .btn { display: inline-block; padding: 13px 24px; border-radius: 14px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
   @media (prefers-color-scheme: dark) { .btn { color: #0B1915; } }
   .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 6px; }
@@ -39,13 +36,7 @@
 <main>
   <img src="/logo.svg" alt="Fam2Ever" width="88" height="88">
   <h1 data-en="You’re invited to a family on Fam2Ever">Du er invitert til en familie i Fam2Ever</h1>
-  <p data-en="Invitations are for adults and parents. Open the invitation in the Fam2Ever app – or download the app first and enter the code.">Invitasjoner gjelder voksne og foreldre. Åpne invitasjonen i Fam2Ever-appen – eller last ned appen først og skriv inn koden.</p>
-
-  <div class="code-box" id="code-box" hidden>
-    <small data-en="Your invitation code">Invitasjonskoden din</small>
-    <div class="code" id="code"></div>
-    <button class="copy" type="button" id="copy" data-en="Copy code">Kopier koden</button>
-  </div>
+  <p data-en="Invitations are for adults and parents. Open the invitation in the Fam2Ever app and you’ll join the family automatically – no code to type.">Invitasjoner gjelder voksne og foreldre. Åpne invitasjonen i Fam2Ever-appen, så blir du med i familien automatisk – ingen kode å skrive inn.</p>
 
   <a class="btn" id="open-join" href="fam2ever://join" data-en="Open in Fam2Ever">Åpne i Fam2Ever</a>
 
@@ -55,9 +46,9 @@
   </div>
 
   <ol>
-    <li data-en="Download Fam2Ever and sign in.">Last ned Fam2Ever og logg inn.</li>
-    <li data-en="Choose “I have a code” – or “Join with a code” if you already use Fam2Ever.">Velg «Jeg har en kode» – eller «Bli med med kode» hvis du allerede bruker Fam2Ever.</li>
-    <li data-en="Enter the code above. It is valid for a limited time.">Skriv inn koden over. Den gjelder en begrenset tid.</li>
+    <li data-en="Don’t have the app yet? Download Fam2Ever from App Store or Google Play.">Har du ikke appen ennå? Last ned Fam2Ever fra App Store eller Google Play.</li>
+    <li data-en="Come back here and tap “Open in Fam2Ever” – or tap the invite link again.">Kom tilbake hit og trykk «Åpne i Fam2Ever» – eller trykk på invitasjonslenken igjen.</li>
+    <li data-en="Sign in and tap “Link up”. The invitation is valid for 72 hours.">Logg inn og trykk «Koble sammen». Invitasjonen gjelder i 72 timer.</li>
   </ol>
 </main>
 <script>
@@ -67,15 +58,12 @@
     var fromPath = location.pathname.replace(/^\/join\/?/, "").replace(/\/$/, "");
     var raw = decodeURIComponent(fromQuery || fromPath).toUpperCase().replace(/[^A-Z0-9]/g, "");
     var code = /^[A-Z0-9]{6,16}$/.test(raw) ? raw : "";
-    var pretty = code.length === 8 ? code.slice(0, 4) + "-" + code.slice(4) : code;
 
     var ANDROID_PACKAGE = "com.fam2ever.app";
     var PLAY = "https://play.google.com/store/apps/details?id=" + ANDROID_PACKAGE;
     var isAndroid = /Android/i.test(navigator.userAgent || "");
     var open = document.getElementById("open-join");
     if (code) {
-      document.getElementById("code").textContent = pretty;
-      document.getElementById("code-box").hidden = false;
       // Koden legges også i Play-referreren (utm_source=invite), uten noe som identifiserer personen.
       var playWithCode = PLAY + "&referrer=" + encodeURIComponent("utm_source=invite&join_code=" + code);
       document.getElementById("android").href = playWithCode;
@@ -85,11 +73,6 @@
     } else if (isAndroid) {
       open.href = "intent://join#Intent;scheme=fam2ever;package=" + ANDROID_PACKAGE + ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
     }
-
-    var copyBtn = document.getElementById("copy");
-    copyBtn.addEventListener("click", function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(pretty).then(function () { copyBtn.textContent = en ? "Copied ✓" : "Kopiert ✓"; }, function () {});
-    });
 
     var nodes = document.querySelectorAll("[data-en]");
     var original = [];
